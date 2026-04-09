@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/interview-playbook", "destination": "/ebook-interview-playbook.html" },
+    { "source": "/systems-handbook", "destination": "/ebook-systems-handbook.html" },
+    { "source": "/trade-lifecycle", "destination": "/ebook-trade-lifecycle.html" },
+    { "source": "/thank-you", "destination": "/thank-you.html" }
+  ]
+}

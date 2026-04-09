@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Market Insights — Professional Development Library</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #060A12;
+      --panel:       rgba(255,255,255,0.04);
+      --panel-hover: rgba(255,255,255,0.065);
+      --blue:        hsl(210 85% 45%);
+      --blue-dk:     hsl(210 90% 35%);
+      --blue-lt:     hsl(210 80% 62%);
+      --blue-glow:   rgba(14, 100, 196, 0.2);
+      --gold:        hsl(210 85% 45%);
+      --gold-lt:     hsl(210 80% 62%);
+      --text:        #E0E8F6;
+      --muted:       #697A96;
+      --dim:         #384560;
+      --border:      rgba(255,255,255,0.07);
+      --border-hi:   rgba(255,255,255,0.12);
+      --r:           12px;
+      --r-lg:        18px;
+      --max:         1160px;
+      --pad:         48px;
+    }
+    @media (max-width: 640px) { :root { --pad: 20px; } }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       NAV
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 10, 18, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    nav.scrolled { background: rgba(6, 10, 18, 0.97); }
+
+    .nav-logo img { height: 28px; width: auto; }
+
+    .nav-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--text); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       HERO
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px var(--pad) 80px;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: -64px;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, black 20%, transparent 100%);
+      animation: gridScroll 22s linear infinite;
+    }
+    @keyframes gridScroll {
+      from { transform: translateY(0); }
+      to   { transform: translateY(60px); }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .orb-1 {
+      top: 10%; left: 10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(14,100,196,0.12) 0%, transparent 70%);
+      animation: breathe 10s ease-in-out infinite;
+    }
+    .orb-2 {
+      bottom: 5%; right: 5%;
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(14,100,196,0.07) 0%, transparent 70%);
+      animation: breathe 14s ease-in-out infinite 5s;
+    }
+    @keyframes breathe {
+      0%,100% { opacity: 0.5; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.15s;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .hero-h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(44px, 6.5vw, 80px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.85s ease forwards 0.35s;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-lt);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 44px;
+      opacity: 0;
+      animation: fadeUp 0.85s ease forwards 0.55s;
+    }
+
+    /* hero chips — title only, no price */
+    .chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.85s ease forwards 0.75s;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, background 0.25s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      cursor: pointer;
+    }
+    .chip:hover {
+      border-color: var(--border-hi);
+      background: var(--panel-hover);
+      transform: translateY(-3px);
+    }
+    .chip-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chip:nth-child(1) .chip-dot { background: hsl(195 85% 52%); }
+    .chip:nth-child(2) .chip-dot { background: hsl(210 85% 55%); }
+    .chip:nth-child(3) .chip-dot { background: hsl(230 70% 60%); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       PRODUCTS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    #products { padding: 24px 0 120px; }
+
+    .product {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(28px);
+      position: relative;
+    }
+    .product.in { animation: prodReveal 0.7s ease forwards; }
+    @keyframes prodReveal {
+      to { opacity: 1; transform: none; }
+    }
+    .product:last-child { border-bottom: 1px solid var(--border); }
+
+    /* subtle hover bloom */
+    .product::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .product:hover::before { opacity: 1; }
+    .p1::before { background: radial-gradient(ellipse 50% 80% at 5% 50%, rgba(14,175,220,0.04) 0%, transparent 65%); }
+    .p2::before { background: radial-gradient(ellipse 50% 80% at 5% 50%, rgba(14,100,196,0.05) 0%, transparent 65%); }
+    .p3::before { background: radial-gradient(ellipse 50% 80% at 5% 50%, rgba(70,70,210,0.05) 0%, transparent 65%); }
+
+    .prod-num-col {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+    .prod-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--dim);
+      user-select: none;
+      transition: color 0.3s;
+    }
+    .product:hover .prod-num { color: rgba(255,255,255,0.18); }
+
+    .prod-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    .prod-info { flex: 1; }
+
+    .prod-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .prod-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .p1 .prod-dot { background: hsl(195 85% 52%); box-shadow: 0 0 6px hsl(195 85% 52%); }
+    .p2 .prod-dot { background: hsl(210 85% 55%); box-shadow: 0 0 6px hsl(210 85% 55%); }
+    .p3 .prod-dot { background: hsl(230 70% 62%); box-shadow: 0 0 6px hsl(230 70% 62%); }
+
+    .prod-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .prod-sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    /* Section blocks inside each product */
+    .prod-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .prod-section {
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+    }
+    .p1 .prod-section { border-color: rgba(14,175,220,0.3); }
+    .p2 .prod-section { border-color: rgba(14,100,196,0.3); }
+    .p3 .prod-section { border-color: rgba(70,70,210,0.3); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin-bottom: 6px;
+    }
+    .p1 .section-label { color: hsl(195 80% 60%); }
+    .p2 .section-label { color: var(--blue-lt); }
+    .p3 .section-label { color: hsl(230 70% 68%); }
+
+    .section-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .section-items li {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.55;
+      padding-left: 14px;
+      position: relative;
+    }
+    .section-items li::before {
+      content: '·';
+      position: absolute;
+      left: 2px;
+      color: var(--dim);
+    }
+
+    .best-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      background: rgba(14,100,196,0.1);
+      border: 1px solid rgba(14,100,196,0.22);
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-top: 8px;
+      display: inline-flex;
+    }
+
+    /* CTA panel */
+    .prod-cta {
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding-top: 4px;
+      position: sticky;
+      top: 96px;
+      align-self: flex-start;
+    }
+
+    .price-wrap { text-align: center; }
+    .price-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold-lt);
+      letter-spacing: -0.03em;
+      display: block;
+    }
+    .price-note {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      border-radius: var(--r);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+    }
+    .btn-buy::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 55%);
+    }
+    .btn-buy:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px -6px rgba(14,100,196,0.5);
+    }
+    .btn-buy:active { transform: translateY(-1px); }
+    .p3 .btn-buy { background: linear-gradient(135deg, hsl(225 65% 50%) 0%, var(--blue) 100%); }
+    .p3 .btn-buy:hover { box-shadow: 0 10px 32px -6px rgba(70,70,200,0.5); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       LEARNING LADDER
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .ladder {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .ladder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 50%, rgba(14,100,196,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ladder-inner { position: relative; z-index: 1; text-align: center; }
+    .ladder-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 44px;
+    }
+
+    .ladder-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .l-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 28px 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      min-width: 165px;
+      transition: border-color 0.25s, background 0.25s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .l-step:hover {
+      border-color: var(--border-hi);
+      background: var(--panel-hover);
+      transform: translateY(-5px);
+    }
+    .l-step.flagship {
+      border-color: rgba(14,100,196,0.22);
+      background: rgba(14,100,196,0.055);
+    }
+    .l-step.flagship:hover { border-color: rgba(14,100,196,0.38); }
+
+    .l-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold-lt);
+      letter-spacing: -0.03em;
+    }
+    .l-price.flagship-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .l-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .l-arrow {
+      font-size: 18px;
+      color: var(--dim);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       WHO THIS IS FOR
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .for-section {
+      padding: 96px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-header { margin-bottom: 48px; }
+    .sec-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(30px, 3.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .sec-title em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-lt);
+    }
+
+    .for-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .for-card {
+      padding: 32px 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      transition: border-color 0.25s, transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .for-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-5px) rotate(-0.2deg);
+    }
+
+    /* SVG icon container */
+    .for-icon {
+      width: 44px; height: 44px;
+      background: rgba(14,100,196,0.1);
+      border: 1px solid rgba(14,100,196,0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--blue-lt);
+    }
+
+    .for-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .for-desc {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       ABOUT STRIP
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .about-strip {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .about-strip p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-lt);
+      transition: gap 0.2s ease;
+    }
+    .link-arrow:hover { gap: 14px; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       FOOTER
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    footer {
+      padding: 32px var(--pad);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer img {
+      height: 22px;
+      filter: brightness(10) saturate(0);
+      opacity: 0.3;
+    }
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--dim);
+      letter-spacing: 0.04em;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--dim);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--muted); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       ANIMATIONS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━
+       RESPONSIVE
+    ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    @media (max-width: 940px) {
+      .product { grid-template-columns: 1fr; gap: 16px; }
+      .prod-num { font-size: 64px; }
+      .prod-body { flex-direction: column; gap: 28px; }
+      .prod-cta {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        position: static;
+      }
+      .for-grid { grid-template-columns: 1fr; gap: 12px; }
+      .ladder-track { flex-direction: column; }
+      .l-arrow { transform: rotate(90deg); padding: 4px 0; }
+    }
+    @media (max-width: 640px) {
+      .nav-label { display: none; }
+      .hero-h1 { font-size: 40px; }
+      .chips { flex-direction: column; align-items: stretch; }
+      .price-val { font-size: 44px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="https://assets.cdn.filesafe.space/xCQugdhsWhyGDJYa7LiX/media/69af2fa04a2d885504e73aeb.png" alt="MD Market Insights">
+  </a>
+  <span class="nav-label">Professional Library</span>
+  <a class="nav-link" href="#products">
+    Browse Guides
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M7 2.5v9M2.5 7.5l4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      MD Market Insights &nbsp;·&nbsp; Professional Development Library
+    </div>
+
+    <h1 class="hero-h1">
+      The Institutional<br>Edge. In <em>Three</em> Guides.
+    </h1>
+
+    <p class="hero-sub">
+      Entry-level products designed to close the gap between where you are and where front office professionals operate.
+    </p>
+
+    <div class="chips">
+      <a class="chip" href="#product-1">
+        <span class="chip-dot"></span>
+        Trade Lifecycle Blueprint
+      </a>
+      <a class="chip" href="#product-2">
+        <span class="chip-dot"></span>
+        Interview &amp; Positioning Playbook
+      </a>
+      <a class="chip" href="#product-3">
+        <span class="chip-dot"></span>
+        Systems &amp; Architecture Handbook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="wrap">
+
+    <!-- ─── Product 1 ─── -->
+    <div class="product p1" id="product-1">
+      <div class="prod-num-col">
+        <span class="prod-num">01</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-info">
+          <div class="prod-tag"><span class="prod-dot"></span>Foundation Guide</div>
+          <h2 class="prod-title">Trade Lifecycle Mastery Blueprint</h2>
+          <p class="prod-sub">The Complete End-to-End Institutional Flow Explained</p>
+
+          <div class="prod-sections">
+            <div class="prod-section">
+              <p class="section-label">Section I — Foundations of Modern Capital Markets</p>
+              <ul class="section-items">
+                <li>Introduction: Why the Trade Lifecycle Determines Compensation</li>
+                <li>Market Participants — Buy Side, Sell Side, Brokers, Exchanges, Clearing Houses</li>
+                <li>Front Office vs Middle Office vs Back Office: True Accountability Boundaries</li>
+                <li>Overview of Asset Classes — Equities, Fixed Income, FX, Derivatives</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section II — The End-to-End Trade Lifecycle</p>
+              <ul class="section-items">
+                <li>Pre-Trade Activities — idea generation, portfolio construction, risk constraints, compliance pre-checks</li>
+                <li>Order Creation — order types, time-in-force, allocation models</li>
+                <li>Order Routing &amp; Execution — execution venues, algorithmic routing</li>
+                <li>Trade Capture &amp; Booking — booking systems, trade identifiers, data validation</li>
+                <li>Trade Enrichment — static data, counterparty info, settlement instructions</li>
+                <li>Clearing &amp; Settlement — DTC, CLS, custodians, settlement fails</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section III — Risk &amp; Post-Trade Controls</p>
+              <ul class="section-items">
+                <li>Market Risk Controls &amp; Credit Risk Controls</li>
+                <li>Liquidity &amp; Funding Considerations</li>
+                <li>Regulatory Reporting Touchpoints</li>
+                <li>Trade Breaks &amp; Exception Handling</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section IV — Systems Architecture Overview</p>
+              <ul class="section-items">
+                <li>OMS Explained &amp; EMS Explained</li>
+                <li>Risk Engines &amp; Downstream Reporting Systems</li>
+                <li>Data Lineage Across Systems</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section V — Interview &amp; Career Application</p>
+              <ul class="section-items">
+                <li>How to Explain the Trade Lifecycle in Interviews</li>
+                <li>15 Common Trade Flow Interview Questions</li>
+                <li>Vocabulary That Signals Institutional Knowledge</li>
+                <li>Common Mistakes Candidates Make</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="prod-cta">
+          <div class="price-wrap">
+            <span class="price-val">$50</span>
+            <span class="price-note">One-time purchase</span>
+          </div>
+          <a href="https://buy.stripe.com/8x2aEQdmufEy2tMfQG1Jm0o" class="btn-buy" target="_blank" rel="noopener">
+            Get This Guide →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Product 2 ─── -->
+    <div class="product p2" id="product-2">
+      <div class="prod-num-col">
+        <span class="prod-num">02</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-info">
+          <div class="prod-tag"><span class="prod-dot"></span>Positioning &amp; Interview Guide</div>
+          <h2 class="prod-title">Front Office Interview &amp; Positioning Playbook</h2>
+          <p class="prod-sub">How to Break Into Front Office Capital Markets Roles</p>
+
+          <div class="prod-sections">
+            <div class="prod-section">
+              <p class="section-label">Section I — The Reality of Front Office Hiring</p>
+              <ul class="section-items">
+                <li>Why Most Candidates Get Filtered Out</li>
+                <li>What Recruiters Actually Look For</li>
+                <li>Front Office vs Operations: The Compensation Gap</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section II — Core Technical Knowledge Required</p>
+              <ul class="section-items">
+                <li>Trade Lifecycle Vocabulary &amp; OMS/EMS Interview Essentials</li>
+                <li>Market Microstructure Basics &amp; FIX Protocol Simplified</li>
+                <li>Risk &amp; Regulatory Knowledge You Must Demonstrate</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section III — 50 High-Probability Interview Questions</p>
+              <ul class="section-items">
+                <li>Behavioral, Technical Trade Flow, System Architecture Questions</li>
+                <li>Risk Scenario, Production Support &amp; Stakeholder Conflict Scenarios</li>
+                <li>Each question: what they're testing, weak answer, strong institutional answer</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section IV — Resume &amp; LinkedIn Positioning</p>
+              <ul class="section-items">
+                <li>Transforming Operations Experience Into FO Language</li>
+                <li>Bullet Point Rewrites (Before &amp; After Examples)</li>
+                <li>How to Present Trade Exposure &amp; Quantify Impact</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section V — Psychological Positioning</p>
+              <ul class="section-items">
+                <li>Speaking Like a Front Office Analyst</li>
+                <li>Executive Presence in Interviews</li>
+                <li>Salary Negotiation Framework &amp; Closing the Interview Confidently</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="prod-cta">
+          <div class="price-wrap">
+            <span class="price-val">$75</span>
+            <span class="price-note">One-time purchase</span>
+          </div>
+          <a href="https://buy.stripe.com/14A28kbemake8SadIy1Jm0p" class="btn-buy" target="_blank" rel="noopener">
+            Get This Guide →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Product 3 ─── -->
+    <div class="product p3" id="product-3">
+      <div class="prod-num-col">
+        <span class="prod-num">03</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-info">
+          <div class="prod-tag"><span class="prod-dot"></span>Advanced Systems Guide</div>
+          <h2 class="prod-title">Institutional Capital Markets Systems &amp; Architecture Handbook</h2>
+          <p class="prod-sub">A Deep Dive Into How Trading Systems Actually Work</p>
+
+          <div class="prod-sections">
+            <div class="prod-section">
+              <p class="section-label">Section I — Institutional Trading Infrastructure</p>
+              <ul class="section-items">
+                <li>Overview of Modern Trading Architecture</li>
+                <li>Core Components of a Trading Desk</li>
+                <li>System Interaction Map (High-Level Architecture Diagram)</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section II — Order Management Systems (OMS)</p>
+              <ul class="section-items">
+                <li>OMS Core Functions &amp; Order State Transitions</li>
+                <li>Allocation Engines &amp; Compliance Pre-Trade Checks</li>
+                <li>Position Tracking</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section III — Execution Management Systems (EMS)</p>
+              <ul class="section-items">
+                <li>Smart Order Routing &amp; Execution Algorithms</li>
+                <li>Venue Selection Logic &amp; Market Data Feeds</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section IV — Risk Systems</p>
+              <ul class="section-items">
+                <li>Real-Time Risk Monitoring &amp; VaR Basics</li>
+                <li>Exposure Aggregation &amp; Limit Management</li>
+                <li>Breach Escalation Workflows</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section V — Data &amp; Reporting Architecture</p>
+              <ul class="section-items">
+                <li>Trade Data Capture &amp; Data Enrichment Layers</li>
+                <li>Data Warehouses &amp; Regulatory Reporting Flow</li>
+                <li>BCBS 239 &amp; Data Governance</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section VI — Incident Case Studies</p>
+              <ul class="section-items">
+                <li>Knight Capital Breakdown &amp; Flash Crash Analysis</li>
+                <li>Risk System Failures &amp; Murex/Vendor Migration Challenges</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section VII — AI &amp; Future Infrastructure</p>
+              <ul class="section-items">
+                <li>Machine Learning in Trading &amp; Predictive Risk Analytics</li>
+                <li>AI-Enhanced Surveillance &amp; Emerging Trends</li>
+              </ul>
+            </div>
+            <div class="prod-section">
+              <p class="section-label">Section VIII — Career Leverage</p>
+              <ul class="section-items">
+                <li>How to Speak About Architecture in Interviews</li>
+                <li>System Design Scenarios &amp; Technical Vocabulary Cheat Sheet</li>
+                <li>Transition Roadmap Into FO Tech Roles</li>
+              </ul>
+            </div>
+          </div>
+          <span class="best-tag">Most Comprehensive Guide</span>
+        </div>
+        <div class="prod-cta">
+          <div class="price-wrap">
+            <span class="price-val">$100</span>
+            <span class="price-note">One-time purchase</span>
+          </div>
+          <a href="https://buy.stripe.com/dRm00caai1NId8qgUK1Jm0q" class="btn-buy" target="_blank" rel="noopener">
+            Get This Guide →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── LEARNING LADDER ── -->
+<section class="ladder">
+  <div class="wrap">
+    <div class="ladder-inner">
+      <p class="ladder-eyebrow">The Strategic Product Ladder</p>
+      <div class="ladder-track">
+        <div class="l-step">
+          <span class="l-price">$50</span>
+          <span class="l-name">Trade Lifecycle<br>Foundation</span>
+        </div>
+        <span class="l-arrow">→</span>
+        <div class="l-step">
+          <span class="l-price">$75</span>
+          <span class="l-name">Interview &amp;<br>Positioning</span>
+        </div>
+        <span class="l-arrow">→</span>
+        <div class="l-step">
+          <span class="l-price">$100</span>
+          <span class="l-name">Institutional<br>Systems Mastery</span>
+        </div>
+        <span class="l-arrow">→</span>
+        <div class="l-step flagship">
+          <span class="l-price flagship-lbl">Flagship Program</span>
+          <span class="l-name">Front Office Trade Floor<br>Business Analysis Course</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO THIS IS FOR ── -->
+<section class="for-section">
+  <div class="wrap">
+    <div class="sec-header">
+      <p class="sec-eyebrow">Who These Guides Are For</p>
+      <h2 class="sec-title">Built for professionals<br>ready to <em>level up</em></h2>
+    </div>
+    <div class="for-grid">
+
+      <div class="for-card">
+        <div class="for-icon">
+          <!-- Bar chart / analyst icon -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="12" width="4" height="8" rx="1" fill="currentColor" opacity="0.6"/>
+            <rect x="9" y="7" width="4" height="13" rx="1" fill="currentColor" opacity="0.8"/>
+            <rect x="16" y="3" width="4" height="17" rx="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="for-name">Operations Analysts</h3>
+        <p class="for-desc">You know the back office. These guides give you the front office vocabulary, system knowledge, and positioning to cross the divide — and demonstrate you already belong there.</p>
+      </div>
+
+      <div class="for-card">
+        <div class="for-icon">
+          <!-- Target / career change icon -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="11" cy="11" r="5.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="11" cy="11" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="for-name">Career Changers</h3>
+        <p class="for-desc">Coming from compliance, AML, IT, or an adjacent field? These guides teach the institutional language and structural understanding that makes capital markets hiring managers take notice.</p>
+      </div>
+
+      <div class="for-card">
+        <div class="for-icon">
+          <!-- Briefcase / candidate icon -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="8" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 13h18" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="for-name">Front Office Candidates</h3>
+        <p class="for-desc">Actively interviewing for FO roles? The interview playbook contains 50 high-probability questions with institutional-grade answers that separate serious candidates from the noise.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT STRIP ── -->
+<section class="about-strip">
+  <div class="wrap">
+    <p class="sec-eyebrow" style="margin-bottom:14px;">MD Market Insights</p>
+    <p>These guides are the entry point into the MD Market Insights ecosystem — designed as a lower-friction way to engage with institutional capital markets knowledge before progressing into our flagship program.</p>
+    <a href="https://course.mdmarketinsights.com" target="_blank" rel="noopener" class="link-arrow">
+      View Flagship Course
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <img src="https://assets.cdn.filesafe.space/xCQugdhsWhyGDJYa7LiX/media/69af2fa04a2d885504e73aeb.png" alt="MD Market Insights">
+  <span class="footer-copy">© 2025 MD Market Insights. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="https://course.mdmarketinsights.com" target="_blank" rel="noopener">Flagship Course</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered product row reveals
+  const prods = document.querySelectorAll('.product');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.04, rootMargin: '0px 0px -30px 0px' });
+  prods.forEach(p => io.observe(p));
+
+  // Fallback: ensure products show after page fully loads
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      prods.forEach(p => { if (!p.classList.contains('in')) p.classList.add('in'); });
+    }, 400);
+  });
+
+  // Nav scroll style
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Smooth scroll for hero chips
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(chip.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
